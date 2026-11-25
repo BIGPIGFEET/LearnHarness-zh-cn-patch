@@ -1,0 +1,15 @@
+{
+  "name": "learnharness-zh-cn-patch",
+  "version": "0.7.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@electron/asar": "4.3.4",
+    "acorn": "8.17.0"
+  }
+}

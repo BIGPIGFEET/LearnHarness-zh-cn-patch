@@ -1,0 +1,36 @@
+Name	名称
+Abort	停止
+Discard	放弃
+The partial answer stays in the transcript.	已生成的部分回答会保留在会话中。
+Skipped — the teacher moves on without it.	跳过此题，导师将继续。
+The problem is dropped — no solution is revealed.	放弃此题，参考解答仍会隐藏。
+This removes the saved account and its credentials from this device.	此操作会从本设备移除已保存的账号及其凭据。
+Toggle dictation	切换语音输入
+Open settings	打开设置
+Cycle thinking level	循环切换思考强度
+Toggle sessions sidebar	切换会话侧边栏
+Graph view	知识图谱视图
+Toggle all your thinking	展开或收起你的全部思考内容
+Question · ask for a nudge (side thread)	问题 · 在旁路对话中请求提示
+Find	查找
+Shortcut cheat sheet	快捷键速查
+Question · focus thinking ↔ rows	问题 · 在思考区与选项间切换焦点
+Question · next row	问题 · 下一项
+Question · previous row	问题 · 上一项
+Question · pick row	问题 · 选择当前项
+Question · submit	问题 · 提交答案
+not set	未设置
+API key missing	缺少 API 密钥
+The main model for your sessions	会话使用的主模型
+The assistants that research, build demos, and grade your work	用于资料研究、生成演示和批改的辅助模型
+The assistants that draw and read PDFs	用于绘图和阅读 PDF 的辅助模型
+no search engine configured — set a Tavily, Brave, Exa, Firecrawl, or Ollama search API key	尚未配置搜索引擎，请添加 Tavily、Brave、Exa、Firecrawl 或 Ollama 的搜索 API 密钥。
+Focus rings, toggles, selection	焦点轮廓、开关及选中状态
+Cards, inputs, sidebar	卡片、输入框及侧边栏
+Full	全宽
+Used by {1}	使用者：{1}
+Not configured	未配置
+Could not load settings.	加载设置失败。
+Up to date	已是最新版本
+You’re up to date.	已是最新版本。
+Open LearnHarness	打开 LearnHarness

@@ -1,0 +1,66 @@
+New	新卡
+Learning	学习中
+Review	复习
+Relearning	重新学习
+Loading statistics…	正在加载统计…
+Current states	当前状态
+Active propositions with at least one cue.	至少有一张提示卡的活跃命题。
+Scheduled due	计划到期
+Current scheduled due dates.	目前计划的到期日期。
+Scheduled reviews	计划复习
+Scheduled review ratings recorded each day.	每天记录的计划复习评分。
+Overdue	已逾期
+Today	今天
+No data available.	暂无数据。
+Create card	新建卡片
+Add cue	添加提示卡
+Proposition	命题
+Propositions	命题
+Cue	提示卡
+Archive	归档
+Rename deck	重命名卡组
+Due	到期
+New today	今日新增
+{1} (approximately {2} input tokens)	{1}（约 {2} 个输入词元）
+Wait for generation to finish or cancel it before deleting content.	请等待生成完成，或取消生成后再删除内容。
+Generate flashcards	生成记忆卡片
+Start	开始
+Edit cue	编辑提示卡
+Delete flashcards?	删除记忆卡片？
+{1} {2} will be deleted from every deck. Targets with no remaining cues and their schedules will be removed. Past review statistics are kept. Learning-graph data is unchanged.	将从所有卡组中删除 {1} {2}，并移除已无提示卡的目标及其复习计划。历史复习统计和知识图谱会保留。
+Delete empty decks too	同时删除空卡组
+Deck memberships	所属卡组
+Memberships share the same cues, schedule, and history. Keep at least one deck.	多个卡组共享同一组提示卡、复习计划及历史。请保留至少一个卡组。
+Save memberships	保存所属卡组
+Create deck	新建卡组
+New propositions per day	每天新增命题数
+Create	新建
+Delete deck…	删除卡组…
+Generate	生成
+Choose one file at a time.	每次请选择一个文件。
+Generation: {1} · {2}/{3} chunks · {4} cues added	生成状态：{1} · {2}/{3} 个分块 · 已添加 {4} 张提示卡
+No flashcards were generated from this file.	未能从此文件生成记忆卡片。
+Chunk {1}: {2}	分块 {1}：{2}
+Cancel generation	取消生成
+Retry failed…	重试失败项…
+Retry saving	重试保存
+Desired retention (%)	目标记忆保持率（%）
+Learning steps (minutes)	学习间隔（分钟）
+Relearning steps (minutes)	重新学习间隔（分钟）
+Day starts at (hour)	每日开始时间（小时）
+Generation chunk budget (estimated tokens)	生成分块预算（估算词元数）
+Again	重来
+Hard	困难
+Good	良好
+Easy	简单
+Practice mode does not change your review schedule.	练习模式会保留原有复习计划。
+Practice complete.	练习完成。
+Next	下一张
+Reveal answer	显示答案
+Retry next card	重试加载下一张
+Loading next card…	正在加载下一张…
+No cards ready. Next due {1}.	暂无待复习卡片。下次到期时间为 {1}。
+No cards due in this selection.	所选卡片中暂无到期项。
+Worker did not return a result ({1}). Check Background agents for details.	后台任务未返回结果（{1}）。请在后台智能体中查看详情。
+Result could not be saved: {1}	保存结果失败：{1}
+The worker record could not be read. No result has been assumed.	读取后台任务记录失败，结果未知。

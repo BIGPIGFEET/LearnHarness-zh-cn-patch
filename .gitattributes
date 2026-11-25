@@ -1,0 +1,6 @@
+/LearnHarness-0.7.0-Windows-zh-CN.ps1 -text whitespace=cr-at-eol,-blank-at-eof
+/source/*.tsv text eol=lf
+/source/*.in text eol=lf
+/source/*.cjs text eol=lf
+/source/*.json text eol=lf
+/source/patch.ps1.in whitespace=-blank-at-eof

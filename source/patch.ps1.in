@@ -1,0 +1,247 @@
+
+<#
+.SYNOPSIS
+    LearnHarness 0.7.0 Windows x64 简体中文补丁。
+.EXAMPLE
+    .\LearnHarness-0.7.0-Windows-zh-CN.ps1 -Action Check
+.EXAMPLE
+    .\LearnHarness-0.7.0-Windows-zh-CN.ps1 -Action Apply
+.EXAMPLE
+    .\LearnHarness-0.7.0-Windows-zh-CN.ps1 -Action Restore
+.NOTES
+    应用或还原前，请退出 LearnHarness。操作完成后按平时的方式打开应用。
+    默认安装目录是 %LOCALAPPDATA%\Programs\learnharness。其他路径用 -InstallDir 指定。
+    Check 仅检查。Apply 备份并汉化。Restore 恢复原版文件。
+    适用官方 Windows x64 0.7.0 安装版。官方更新会替换应用资源。
+    补丁也修正此版本安装包的 Shiki 依赖路径，使用安装包中已有的依赖。
+    补丁只操作安装资源。学习记录、账号、提示词和个人设置保存在独立目录。
+#>
+[CmdletBinding()]
+param(
+    [ValidateSet('Check', 'Apply', 'Restore')]
+    [string]$Action = 'Check',
+    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\learnharness')
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+$utf8 = [Text.UTF8Encoding]::new($false, $true)
+
+function Expand-Manifest([byte[]]$Bytes) {
+    $inputStream = [IO.MemoryStream]::new($Bytes)
+    $outputStream = [IO.MemoryStream]::new()
+    $gzip = [IO.Compression.GzipStream]::new($inputStream, [IO.Compression.CompressionMode]::Decompress)
+    try {
+        $gzip.CopyTo($outputStream)
+        foreach ($item in (ConvertFrom-Json -InputObject $utf8.GetString($outputStream.ToArray()))) { $item }
+    } finally {
+        $gzip.Dispose()
+        $outputStream.Dispose()
+        $inputStream.Dispose()
+    }
+}
+
+function Get-Digest([string]$Path) {
+    return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash
+}
+
+function Write-TranslatedFile($Entry) {
+    if ($Entry.Manifest.PSObject.Properties['binary']) {
+        $source = [IO.File]::ReadAllBytes($Entry.File)
+        $stream = [IO.File]::Create($Entry.Stage)
+        try {
+            $cursor = 0
+            foreach ($edit in $Entry.Manifest.binary) {
+                $offset = [int]$edit[0]
+                $length = [int]$edit[1]
+                $part = [Convert]::FromBase64String([string]$edit[2])
+                $stream.Write($source, $cursor, ($offset - $cursor))
+                $stream.Write($part, 0, $part.Length)
+                $cursor = $offset + $length
+            }
+            $stream.Write($source, $cursor, ($source.Length - $cursor))
+        } finally {
+            $stream.Dispose()
+        }
+    } else {
+        $source = $utf8.GetString([IO.File]::ReadAllBytes($Entry.File))
+        $output = [Text.StringBuilder]::new($source.Length)
+        $cursor = 0
+        foreach ($edit in $Entry.Manifest.edits) {
+            $offset = [int]$edit[0]
+            [void]$output.Append($source, $cursor, ($offset - $cursor))
+            [void]$output.Append([string]$edit[2])
+            $cursor = $offset + [int]$edit[1]
+        }
+        [void]$output.Append($source, $cursor, ($source.Length - $cursor))
+        [IO.File]::WriteAllText($Entry.Stage, $output.ToString(), $utf8)
+    }
+}
+
+$payload = '__PAYLOAD__'
+
+$install = [IO.Path]::GetFullPath($InstallDir)
+$exe = Join-Path $install 'LearnHarness.exe'
+if (!(Test-Path -LiteralPath $exe -PathType Leaf)) {
+    throw "找不到 LearnHarness.exe。请通过 -InstallDir 指定安装目录。当前路径为 $install"
+}
+$version = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).FileVersion
+if ($version -ne '0.7.0') {
+    throw "当前版本为 $version。此补丁适用于 Windows x64 0.7.0。"
+}
+
+$backupDir = Join-Path $install 'LearnHarness-zh-CN-0.7.0-backup'
+
+$server = Join-Path $install 'resources\server\standalone'
+$shikiSource = Join-Path $server 'node_modules\@streamdown\code\node_modules\@shikijs'
+$shikiLink = Join-Path $server '.next\node_modules\shiki-6e88fe9ebf9cdd7c\node_modules\@shikijs'
+$repairMarker = Join-Path $backupDir 'shiki-repair.txt'
+$addedShikiLink = $false
+
+function Remove-ShikiLink {
+    $linkItem = Get-Item -LiteralPath $shikiLink -ErrorAction SilentlyContinue
+    if (!$linkItem) { return }
+    if ($linkItem.LinkType -ne 'Junction' -or @($linkItem.Target)[0] -ne $shikiSource) {
+        throw "Shiki 路径已经由其他操作修改。请检查 $shikiLink"
+    }
+    [IO.Directory]::Delete($shikiLink)
+}
+
+
+$manifest = @(Expand-Manifest ([Convert]::FromBase64String($payload)))
+$mutex = [Threading.Mutex]::new($false, 'Local\LearnHarness-Zh-CN-0.7.0-Patch')
+$lockHeld = $false
+$changed = [Collections.Generic.List[object]]::new()
+$entries = @()
+$keepUndo = $false
+
+try {
+    try {
+        $lockHeld = $mutex.WaitOne(0)
+    } catch [Threading.AbandonedMutexException] {
+        $lockHeld = $true
+    }
+    if (!$lockHeld) { throw '另一个 LearnHarness 补丁正在运行，请稍后重试。' }
+
+    $run = [Guid]::NewGuid().ToString('N')
+    $entries = @(foreach ($item in $manifest) {
+        $file = Join-Path $install $item.file
+        if (!(Test-Path -LiteralPath $file -PathType Leaf)) {
+            throw "安装文件缺失。请确认此目录来自官方 0.7.0 x64 安装包。文件 $($item.file)"
+        }
+        $hash = Get-Digest $file
+        if ($hash -ne $item.before -and $hash -ne $item.after) {
+            throw "安装文件与补丁版本不匹配，未修改应用。文件 $($item.file)"
+        }
+        $backup = Join-Path $backupDir $item.file
+        [pscustomobject]@{
+            Manifest = $item
+            File = $file
+            Hash = $hash
+            Patched = ($hash -eq $item.after)
+            Backup = $backup
+            NewBackup = "$backup.$run.tmp"
+            Stage = "$file.$run.tmp"
+            Undo = "$file.$run.undo"
+        }
+    })
+    $patched = @($entries | Where-Object Patched).Count
+    Write-Host "LearnHarness $version，已汉化 $patched / $($entries.Count) 个资源文件。"
+    if ($Action -eq 'Check') { return }
+
+    $todo = @($entries | Where-Object { $_.Patched -eq ($Action -eq 'Restore') })
+    $ownsShikiLink = [IO.File]::Exists($repairMarker)
+    $needsShikiLink = $Action -eq 'Apply' -and !(Test-Path -LiteralPath $shikiLink)
+    $removeShikiLink = $Action -eq 'Restore' -and $ownsShikiLink
+    if ($needsShikiLink -and !(Test-Path -LiteralPath (Join-Path $shikiSource 'core\package.json') -PathType Leaf)) {
+        throw "安装包中的 Shiki 依赖缺失。请检查 $shikiSource"
+    }
+    if ($todo.Count -eq 0 -and !$needsShikiLink -and !$removeShikiLink) {
+        if ($Action -eq 'Apply') { Write-Host '补丁已应用。' }
+        else { Write-Host '已是原版。' }
+        return
+    }
+    if (Get-Process -Name 'LearnHarness' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }) {
+        throw '当前安装目录的 LearnHarness 正在运行。请退出应用后重新执行。'
+    }
+
+    foreach ($entry in $entries) {
+        if (Test-Path -LiteralPath $entry.Backup -PathType Leaf) {
+            if ((Get-Digest $entry.Backup) -ne $entry.Manifest.before) {
+                throw "原版备份校验失败。文件 $($entry.Backup)"
+            }
+        } elseif ($entry.Patched) {
+            throw "缺少恢复所需的原版备份。文件 $($entry.Backup)"
+        }
+    }
+    foreach ($entry in $todo) {
+        if ($Action -eq 'Apply') {
+            if (!(Test-Path -LiteralPath $entry.Backup -PathType Leaf)) {
+                [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($entry.Backup))
+                [IO.File]::Copy($entry.File, $entry.NewBackup)
+                if ((Get-Digest $entry.NewBackup) -ne $entry.Manifest.before) {
+                    throw "安装文件在准备补丁时发生变化。文件 $($entry.File)"
+                }
+                [IO.File]::Move($entry.NewBackup, $entry.Backup)
+            }
+            Write-TranslatedFile $entry
+            $expected = $entry.Manifest.after
+        } else {
+            [IO.File]::Copy($entry.Backup, $entry.Stage)
+            $expected = $entry.Manifest.before
+        }
+        if ((Get-Digest $entry.Stage) -ne $expected) {
+            throw "写入前校验失败。文件 $($entry.File)"
+        }
+    }
+
+    foreach ($entry in $todo) {
+        if ((Get-Digest $entry.File) -ne $entry.Hash) {
+            throw "安装文件在准备补丁时发生变化。文件 $($entry.File)"
+        }
+        [IO.File]::Replace($entry.Stage, $entry.File, $entry.Undo)
+        $changed.Add($entry)
+    }
+
+    if ($Action -eq 'Apply') {
+        if ($needsShikiLink) {
+            [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($shikiLink))
+            [void][IO.Directory]::CreateDirectory($backupDir)
+            [void](New-Item -ItemType Junction -Path $shikiLink -Target $shikiSource)
+            $addedShikiLink = $true
+            [IO.File]::WriteAllText($repairMarker, 'LearnHarness patch Shiki repair', $utf8)
+            Write-Host '已修正 0.7.0 安装包的 Shiki 依赖路径。'
+        }
+        Write-Host "简体中文补丁已应用。可以重新打开 LearnHarness。原版备份位于 $backupDir"
+    } else {
+        if ($removeShikiLink) {
+            Remove-ShikiLink
+            [IO.File]::Delete($repairMarker)
+        }
+        Write-Host '已恢复原版。可以重新打开 LearnHarness。'
+    }
+} catch {
+    if ($addedShikiLink) {
+        try { Remove-ShikiLink } catch { Write-Warning $_ }
+    }
+    for ($index = $changed.Count - 1; $index -ge 0; $index--) {
+        $entry = $changed[$index]
+        try {
+            [IO.File]::Replace($entry.Undo, $entry.File, $null)
+        } catch {
+            $keepUndo = $true
+            Write-Warning "自动恢复失败。操作前的文件还保存在 $($entry.Undo)"
+        }
+    }
+    throw
+} finally {
+    foreach ($entry in $entries) {
+        foreach ($temporary in @($entry.NewBackup, $entry.Stage)) {
+            if ([IO.File]::Exists($temporary)) { [IO.File]::Delete($temporary) }
+        }
+        if (!$keepUndo -and [IO.File]::Exists($entry.Undo)) { [IO.File]::Delete($entry.Undo) }
+    }
+    if ($lockHeld) { $mutex.ReleaseMutex() }
+    $mutex.Dispose()
+}
+
