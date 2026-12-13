@@ -706,3 +706,77 @@ Turns	轮次
 Chinese (Cantonese, Traditional)	中文（粤语，繁体）
 Chinese (Mandarin, Simplified)	中文（普通话，简体）
 Chinese (Mandarin, Traditional)	中文（普通话，繁体）
+Start expanded	默认展开
+Why explanations	原因说明
+Agent thinking	智能体的思考过程
+Toggle all Why	展开或收起全部原因说明
+Toggle all agent thinking	展开或收起智能体的全部思考过程
+Close the plan	收起学习计划
+New subfolder in {1}	在 {1} 中新建子文件夹
+Could not start extraction.	启动知识提取失败。
+Could not reach the server to start extraction.	连接服务器失败，未启动知识提取。
+Could not refresh extraction status.	刷新知识提取状态失败。
+Restricted mode	受限模式
+Turn off community plugins without changing your saved choices.	停用所有社区插件，保留各插件的启用设置。
+Community plugins are off.	社区插件已停用。
+Turn on restricted mode	开启受限模式
+Exit restricted mode	退出受限模式
+Community plugins run unreviewed third-party code. They are not sandboxed and can read or change local files, including your chats and credentials, and make network requests.	社区插件会运行未经审核的第三方代码。这些代码在沙盒外运行，可读取或修改本地文件（包括聊天记录和凭据），也可发起网络请求。
+Exiting restricted mode resumes any plugins you previously enabled.	退出受限模式后，此前启用的插件会恢复运行。
+Retry saving Restricted mode	重新保存受限模式设置
+Authoring skill	插件开发技能
+Manual installation	手动安装
+Use the folder button next to Installed plugins on desktop, or find	在桌面版中，点击“已安装的插件”旁的文件夹按钮，或手动查找
+inside your LearnHarness data folder.	目录（位于 LearnHarness 数据文件夹内）。
+Copy or clone the plugin into a folder named for its plugin ID. A prebuilt plugin contains	将插件复制或克隆到以插件 ID 命名的文件夹。预构建的插件中包含
+; follow the project’s build instructions if it doesn’t.	，若缺少此文件，请按项目说明构建插件。
+Refresh Installed plugins, then enable the plugin if you trust it.	刷新“已安装的插件”列表，确认信任该插件后再启用。
+Restart LearnHarness after changing loaded code. Preserve the plugin’s	修改已加载的代码后，请重启 LearnHarness。更新时请保留插件的
+when updating.	目录。
+Installed plugins	已安装的插件
+Open plugins folder	打开插件文件夹
+Could not open the plugins folder.	打开插件文件夹失败。
+Community catalog	社区插件目录
+Find and install plugins made by the community.	查找并安装社区开发的插件。
+Browse	浏览
+Catalog source for {1}: {2}	{1} 的目录来源：{2}
+Uninstall {1}	卸载 {1}
+Uninstall	卸载
+Disable the plugin before uninstalling	请先停用插件再卸载
+Uninstall the build and keep its saved data	卸载此版本并保留已保存的数据
+This build cannot be uninstalled from the catalog	此版本不支持从目录卸载
+Browse community plugins	浏览社区插件
+Search plugins	搜索插件
+Search plugins…	搜索插件…
+Back to catalog	返回插件目录
+Refresh Browse	刷新目录
+Loading community plugins…	正在加载社区插件…
+No plugins match.	没有匹配的插件。
+Open {1}	打开 {1}
+Seeded from	初始列表来自
+RA!DEN's awesome list	RA!DEN 的精选列表
+. Thanks to the plugin authors.	。感谢各位插件作者。
+Details for {1}	{1} 详情
+Close Browse	关闭插件目录
+No compatible packaged release	暂无兼容的发行包
+Updating	正在更新
+Installing	正在安装
+Installed	已安装
+(not from this catalog source)	（来自其他来源）
+Source	源代码
+Plugin bugs	反馈插件问题
+Listing problem	反馈目录信息问题
+Report security issue	报告安全问题
+Community catalog request failed.	请求社区插件目录失败。
+Could not load the plugin README.	加载插件说明失败。
+Retry README	重新加载说明
+Loading README…	正在加载插件说明…
+No README snapshot available. See the plugin source.	暂无说明文档快照，请查看插件源代码。
+README source	说明文档来源
+README licenses	说明文档许可
+{1} was updated and is off. Restart LearnHarness before enabling it.	{1} 已更新，当前已停用。请重启 LearnHarness 后再启用。
+{1} was installed and is off. Enable it from Installed if you trust it.	{1} 已安装，当前已停用。确认信任后，可在“已安装的插件”中启用。
+Could not {1} {2}: {3}	操作失败（{1} {2}）：{3}
+Uninstalling {1}…	正在卸载 {1}…
+{1} was uninstalled. Its saved data was kept.	已卸载 {1}，已保存的数据将保留。
+Could not uninstall {1}: {2}	卸载 {1} 失败：{2}

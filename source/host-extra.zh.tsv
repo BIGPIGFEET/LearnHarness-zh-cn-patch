@@ -34,3 +34,31 @@ Could not load settings.	加载设置失败。
 Up to date	已是最新版本
 You’re up to date.	已是最新版本。
 Open LearnHarness	打开 LearnHarness
+Create a	请创建一个
+with the Member role or higher, then add it above.	并授予 Member 或更高权限，再将密钥添加到上方。
+Dictation needs a Deepgram key	语音输入需要 Deepgram 密钥
+Dictation is active elsewhere	其他输入框正在使用语音输入
+Dictation transcript delivery canceled	已取消插入语音转写文本
+Dictation transcript could not be applied	插入语音转写文本失败
+Microphone permission denied	麦克风访问权限已被拒绝
+mic unavailable	麦克风不可用
+token unavailable	访问令牌不可用
+token route {1}	获取访问令牌失败（{1}）
+Deepgram reconnect failed	重新连接 Deepgram 失败
+Deepgram connection lost ({1})	与 Deepgram 的连接已断开（{1}）
+Deepgram rejected token minting (403 Forbidden): check that your API key has the Member role (or higher) in the Deepgram console, as required to mint temporary dictation tokens.	Deepgram 拒绝签发令牌（403）。请在 Deepgram 控制台检查 API 密钥权限。签发语音输入临时令牌需要 Member 或更高权限。
+Deepgram rejected authentication (401): check your Deepgram API key in Settings → Providers → Dictation and replace it if invalid or revoked.	Deepgram 身份验证失败（401）。请在「设置 → 服务商 → 语音输入」中检查 Deepgram API 密钥。若密钥已失效或被撤销，请更换。
+Deepgram token grant failed ({1}): {2}	Deepgram 令牌签发失败（{1}）：{2}
+Deepgram grant returned no token	Deepgram 未返回访问令牌
+Deepgram unreachable	无法连接到 Deepgram
+Could not confirm save. Check your connection and try again.	保存结果未知，请检查网络连接后重试。
+Could not confirm deletion. Check your connection and try again.	删除结果未知，请检查网络连接后重试。
+Save failed ({1})	保存失败（{1}）
+Delete failed ({1})	删除失败（{1}）
+Unable to load custom configuration.	加载自定义配置失败。
+Unable to inspect effective key. Reload configuration and retry.	检查当前生效的密钥失败，请重新加载配置后重试。
+Save failed. Check your connection.	保存失败，请检查网络连接。
+Connect failed ({1})	连接失败（{1}）
+Connect failed. Check your connection.	连接失败，请检查网络连接。
+Disconnect failed.	断开连接失败。
+Disconnect failed. Check your connection.	断开连接失败，请检查网络连接。

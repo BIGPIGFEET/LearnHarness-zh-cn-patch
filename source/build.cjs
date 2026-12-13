@@ -5,14 +5,14 @@ const { extractFile } = require('@electron/asar');
 
 const installArg = process.argv[2];
 if (!installArg) {
-    throw new Error('Pass the directory of an original LearnHarness 0.7.0 Windows x64 installation.');
+    throw new Error('Pass the directory of an original LearnHarness 0.8.0 Windows x64 installation.');
 }
 
 const installDir = path.resolve(installArg);
 const originalArchive = path.join(installDir, 'resources', 'app.asar');
 const app = JSON.parse(extractFile(originalArchive, 'package.json').toString('utf8'));
-if (app.name !== 'learnharness' || app.version !== '0.7.0') {
-    throw new Error('The input must be LearnHarness 0.7.0 Windows x64.');
+if (app.name !== 'learnharness' || app.version !== '0.8.0') {
+    throw new Error('The input must be LearnHarness 0.8.0 Windows x64.');
 }
 
 const distDir = path.resolve(__dirname, '..', 'dist');
@@ -30,6 +30,6 @@ run('verify-shell.cjs', originalArchive, path.join(buildDir, 'zh.asar'));
 const template = fs.readFileSync(path.join(__dirname, 'patch.ps1.in'), 'utf8');
 const payload = fs.readFileSync(path.join(buildDir, 'payload.gz')).toString('base64');
 const script = template.replace('__PAYLOAD__', payload).replace(/\r?\n/g, '\r\n');
-const output = path.join(distDir, 'LearnHarness-0.7.0-Windows-zh-CN.ps1');
+const output = path.join(distDir, 'LearnHarness-0.8.0-Windows-zh-CN.ps1');
 fs.writeFileSync(output, '\uFEFF' + script, 'utf8');
 console.log(output);

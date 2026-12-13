@@ -1,19 +1,18 @@
 
 <#
 .SYNOPSIS
-    LearnHarness 0.7.0 Windows x64 简体中文补丁。
+    LearnHarness 0.8.0 Windows x64 简体中文补丁。
 .EXAMPLE
-    .\LearnHarness-0.7.0-Windows-zh-CN.ps1 -Action Check
+    .\LearnHarness-0.8.0-Windows-zh-CN.ps1 -Action Check
 .EXAMPLE
-    .\LearnHarness-0.7.0-Windows-zh-CN.ps1 -Action Apply
+    .\LearnHarness-0.8.0-Windows-zh-CN.ps1 -Action Apply
 .EXAMPLE
-    .\LearnHarness-0.7.0-Windows-zh-CN.ps1 -Action Restore
+    .\LearnHarness-0.8.0-Windows-zh-CN.ps1 -Action Restore
 .NOTES
     应用或还原前，请退出 LearnHarness。操作完成后按平时的方式打开应用。
     默认安装目录是 %LOCALAPPDATA%\Programs\learnharness。其他路径用 -InstallDir 指定。
     Check 仅检查。Apply 备份并汉化。Restore 恢复原版文件。
-    适用官方 Windows x64 0.7.0 安装版。官方更新会替换应用资源。
-    补丁也修正此版本安装包的 Shiki 依赖路径，使用安装包中已有的依赖。
+    适用官方 Windows x64 0.8.0 安装版。官方更新会替换应用资源。
     补丁只操作安装资源。学习记录、账号、提示词和个人设置保存在独立目录。
 #>
 [CmdletBinding()]
@@ -86,30 +85,14 @@ if (!(Test-Path -LiteralPath $exe -PathType Leaf)) {
     throw "找不到 LearnHarness.exe。请通过 -InstallDir 指定安装目录。当前路径为 $install"
 }
 $version = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).FileVersion
-if ($version -ne '0.7.0') {
-    throw "当前版本为 $version。此补丁适用于 Windows x64 0.7.0。"
+if ($version -ne '0.8.0') {
+    throw "当前版本为 $version。此补丁适用于 Windows x64 0.8.0。"
 }
 
-$backupDir = Join-Path $install 'LearnHarness-zh-CN-0.7.0-backup'
-
-$server = Join-Path $install 'resources\server\standalone'
-$shikiSource = Join-Path $server 'node_modules\@streamdown\code\node_modules\@shikijs'
-$shikiLink = Join-Path $server '.next\node_modules\shiki-6e88fe9ebf9cdd7c\node_modules\@shikijs'
-$repairMarker = Join-Path $backupDir 'shiki-repair.txt'
-$addedShikiLink = $false
-
-function Remove-ShikiLink {
-    $linkItem = Get-Item -LiteralPath $shikiLink -ErrorAction SilentlyContinue
-    if (!$linkItem) { return }
-    if ($linkItem.LinkType -ne 'Junction' -or @($linkItem.Target)[0] -ne $shikiSource) {
-        throw "Shiki 路径已经由其他操作修改。请检查 $shikiLink"
-    }
-    [IO.Directory]::Delete($shikiLink)
-}
-
+$backupDir = Join-Path $install 'LearnHarness-zh-CN-0.8.0-backup'
 
 $manifest = @(Expand-Manifest ([Convert]::FromBase64String($payload)))
-$mutex = [Threading.Mutex]::new($false, 'Local\LearnHarness-Zh-CN-0.7.0-Patch')
+$mutex = [Threading.Mutex]::new($false, 'Local\LearnHarness-Zh-CN-0.8.0-Patch')
 $lockHeld = $false
 $changed = [Collections.Generic.List[object]]::new()
 $entries = @()
@@ -127,7 +110,7 @@ try {
     $entries = @(foreach ($item in $manifest) {
         $file = Join-Path $install $item.file
         if (!(Test-Path -LiteralPath $file -PathType Leaf)) {
-            throw "安装文件缺失。请确认此目录来自官方 0.7.0 x64 安装包。文件 $($item.file)"
+            throw "安装文件缺失。请确认此目录来自官方 0.8.0 x64 安装包。文件 $($item.file)"
         }
         $hash = Get-Digest $file
         if ($hash -ne $item.before -and $hash -ne $item.after) {
@@ -150,13 +133,7 @@ try {
     if ($Action -eq 'Check') { return }
 
     $todo = @($entries | Where-Object { $_.Patched -eq ($Action -eq 'Restore') })
-    $ownsShikiLink = [IO.File]::Exists($repairMarker)
-    $needsShikiLink = $Action -eq 'Apply' -and !(Test-Path -LiteralPath $shikiLink)
-    $removeShikiLink = $Action -eq 'Restore' -and $ownsShikiLink
-    if ($needsShikiLink -and !(Test-Path -LiteralPath (Join-Path $shikiSource 'core\package.json') -PathType Leaf)) {
-        throw "安装包中的 Shiki 依赖缺失。请检查 $shikiSource"
-    }
-    if ($todo.Count -eq 0 -and !$needsShikiLink -and !$removeShikiLink) {
+    if ($todo.Count -eq 0) {
         if ($Action -eq 'Apply') { Write-Host '补丁已应用。' }
         else { Write-Host '已是原版。' }
         return
@@ -204,26 +181,11 @@ try {
     }
 
     if ($Action -eq 'Apply') {
-        if ($needsShikiLink) {
-            [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($shikiLink))
-            [void][IO.Directory]::CreateDirectory($backupDir)
-            [void](New-Item -ItemType Junction -Path $shikiLink -Target $shikiSource)
-            $addedShikiLink = $true
-            [IO.File]::WriteAllText($repairMarker, 'LearnHarness patch Shiki repair', $utf8)
-            Write-Host '已修正 0.7.0 安装包的 Shiki 依赖路径。'
-        }
         Write-Host "简体中文补丁已应用。可以重新打开 LearnHarness。原版备份位于 $backupDir"
     } else {
-        if ($removeShikiLink) {
-            Remove-ShikiLink
-            [IO.File]::Delete($repairMarker)
-        }
         Write-Host '已恢复原版。可以重新打开 LearnHarness。'
     }
 } catch {
-    if ($addedShikiLink) {
-        try { Remove-ShikiLink } catch { Write-Warning $_ }
-    }
     for ($index = $changed.Count - 1; $index -ge 0; $index--) {
         $entry = $changed[$index]
         try {

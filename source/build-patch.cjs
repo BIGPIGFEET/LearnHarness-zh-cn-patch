@@ -81,11 +81,25 @@ function permitted(node,parents){
 function templateText(value){
  return value.replace(/[\x5c]/g,'\\\\').replace(/\x60/g,'\\\x60').replace(/\$\{/g,'\\$'+'{');
 }
+// The catalog sends the English action back to the API. Translate its two
+// display positions only, leaving the offer and the "Update" test intact.
+function catalogButtonEdits(props,edits){
+ const prop=key=>props.properties.find(p=>keyOf(p.key)===key)?.value;
+ const label=prop('aria-label'), children=prop('children');
+ if(label?.type!=='TemplateLiteral'||children?.type!=='ConditionalExpression')return;
+ const pending=children.consequent.expressions?.[0], action=children.alternate;
+ if(pending?.consequent?.value!=='Updating'||pending.alternate?.value!=='Installing')return;
+ if(action.type!=='Identifier'||label.expressions[0]?.name!==action.name)return;
+ for(const node of [action,label.expressions[0]]){
+  edits.push([node.start,node.end-node.start,action.name+'==="Update"?"更新":"安装"','@catalog-action']);
+ }
+}
 function entriesFor(source, dictionary, area){
  const ast=parse(source), ranges=[];
  for(const module of modules(ast)){
   const edits=[];
   visit(module,[],(n,parents)=>{
+   if(area==='host'&&n.type==='ObjectExpression')catalogButtonEdits(n,edits);
    if(area==='host'&&n.type==='Property'&&keyOf(n.key)==='label'&&n.value.type==='Identifier'){
     const map=parents.findLast(p=>p.type==='CallExpression'&&providerGroup(p.callee.property&&p.callee.object)&&keyOf(p.callee.property)==='map');
     if(map?.arguments[0]?.params?.[0]?.name===n.value.name){
@@ -115,7 +129,8 @@ function entriesFor(source, dictionary, area){
    }
   });
   const markers=new Set(edits.map(x=>x[3]).filter(k=>k==='@language'||k.length>=18&&/\s/.test(k)));
-  if(area==='plugin'||markers.size>=1)ranges.push(...edits);
+  const pluginControls=edits.some(x=>x[3]==='Settings for {1}')&&edits.some(x=>x[3]==='Enable {1}');
+  if(area==='plugin'||markers.size>=1||pluginControls)ranges.push(...edits);
  }
  return ranges;
 }
