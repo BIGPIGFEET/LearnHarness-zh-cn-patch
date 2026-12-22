@@ -1,4 +1,4 @@
-/LearnHarness-0.8.0-Windows-zh-CN.ps1 -text whitespace=cr-at-eol,-blank-at-eof
+/LearnHarness-0.9.3-Windows-zh-CN.ps1 -text whitespace=cr-at-eol,-blank-at-eof
 /source/*.tsv text eol=lf
 /source/*.in text eol=lf
 /source/*.cjs text eol=lf

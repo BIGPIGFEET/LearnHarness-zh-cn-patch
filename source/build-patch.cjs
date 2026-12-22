@@ -24,6 +24,8 @@ function dictionary(...names){
 }
 const host=dictionary('host.zh.tsv','host-extra.zh.tsv');
 const plugin=dictionary('host.zh.tsv','host-extra.zh.tsv','plugin.zh.tsv','plugin-extra.zh.tsv');
+// Keep CodeMirror key names and clipboard formats out of the UI dictionary.
+const notes=dictionary('notes.zh.tsv');
 const keyOf=n=>n?.name??n?.value;
 const lockedKeys=/^(?:data-|aria-(?!label$|description$)|on[A-Z])|^(?:role|status|type|id|key|kind|code|className|style|method|phase|process|command|value|event|href|src|name|format|testid|accept|rel|variant|size|part|level|family|shortcut|action|hotkey|inputMode|class|contentEditable|htmlFor)$/;
 const showProps=/^(?:children|label|title|aria-label|ariaLabel|alt|placeholder|hint|description|empty|heading|detail|subtitle|message|text|reason|tooltip|loadingLabel|content|error|header|action|caption)$/;
@@ -57,6 +59,7 @@ function permitted(node,parents){
  for(let i=parents.length-1;i>=0;i--){
   const p=parents[i];
   if(providerGroup(p))return false;
+  if(p.type==='ArrayExpression'&&p.elements.some(e=>e?.value==='ArrowLeft'))return false;
   if(p.type==='Property'){
    if(p.key===child&&p.key!==p.value)return false;
    const k=String(keyOf(p.key)??'');
@@ -113,7 +116,9 @@ function entriesFor(source, dictionary, area){
      return;
     }
     const key=mask(n.value), zh=dictionary.get(key);
-    if(!zh||!permitted(n,parents))return;
+    if((key==='correct'||key==='incorrect')&&keyOf(owner?.key)!=='text')return;
+    const noteAction=dictionary===notes&&keyOf(owner?.key)==='name'&&(key==='Open Notes'||key==='Add to Notes');
+    if(!zh||(!noteAction&&!permitted(n,parents)))return;
     edits.push([n.start,n.end-n.start,JSON.stringify(n.value.replace(/^(\s*)[\s\S]*?(\s*)$/,(_,left,right)=>left+zh+right)),key]);
     return;
    }
@@ -169,7 +174,8 @@ for(const relative of [
   try{record(relative,bytes,entriesFor(source,host,'host'));}
   catch(e){throw Error(relative+': '+e.message,{cause:e});}
 }
-for(const name of ['flashcards','drawing-pad','coding-questions','rich-code-blocks']){
+for(const name of ['flashcards','drawing-pad','coding-questions','rich-code-blocks','session-notes']){
+ const terms=name==='session-notes'?notes:plugin;
  for(const f of ['main.js','backend.cjs','manifest.json']){
   const relative=server+'core-plugins/'+name+'/'+f;
   const bytes=fs.readFileSync(path.join(root,relative));
@@ -179,7 +185,7 @@ for(const name of ['flashcards','drawing-pad','coding-questions','rich-code-bloc
    const edits=[];
    for(const k of ['name','description']){
     const before=JSON.stringify(orig[k]);
-    const after=plugin.get(orig[k]);
+    const after=terms.get(orig[k]);
     if(!after)throw Error('Missing plugin '+name+' '+k);
     const start=source.indexOf(before);
     if(start<0)throw Error('Missing JSON token: '+before);
@@ -187,13 +193,16 @@ for(const name of ['flashcards','drawing-pad','coding-questions','rich-code-bloc
    }
    record(relative,bytes,edits);
   }else{
-   record(relative,bytes,entriesFor(source,plugin,'plugin'));
+   record(relative,bytes,entriesFor(source,terms,'plugin'));
   }
  }
+}
+for(const key of notes.keys()){
+ if(!applied.has(key))throw Error('Missing Session Notes translation: '+key);
 }
 const relative='resources/app.asar';
 const asar=fs.readFileSync(path.join(output,'zh.asar'));
 manifest.push({file:relative,before:digest(fs.readFileSync(path.join(root,relative))),after:digest(asar),binary:JSON.parse(fs.readFileSync(path.join(output,'asar-delta.json'),'utf8'))});
 fs.writeFileSync(path.join(output,'payload.gz'),gzipSync(JSON.stringify(manifest)));
-fs.writeFileSync(path.join(output,'coverage.json'),JSON.stringify({files:manifest.map(f=>[f.file,f.edits?.length??null]),terms:[...applied].sort(),missing:[...plugin.keys()].filter(k=>!applied.has(k))},null,2));
+fs.writeFileSync(path.join(output,'coverage.json'),JSON.stringify({files:manifest.map(f=>[f.file,f.edits?.length??null]),terms:[...applied].sort(),missing:[...plugin.keys(),...notes.keys()].filter(k=>!applied.has(k))},null,2));
 console.log(manifest.length+' files, '+applied.size+' terms, '+manifest.reduce((n,f)=>n+(f.edits?.length??0),0)+' edits');

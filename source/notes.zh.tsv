@@ -1,0 +1,23 @@
+Session Notes	会话笔记
+Edit Markdown notes alongside a saved teaching or practice session.	在已保存的教学或练习会话旁编辑 Markdown 笔记。
+Open Notes	打开笔记
+Add to Notes	添加到笔记
+Session notes	会话笔记
+Load saved note?	加载已保存的笔记？
+Copy unsaved draft	复制未保存的草稿
+Copy anything you want to keep. Loading the saved note replaces only this unsaved draft; it does not write to the file.	请先复制要保留的内容。加载已保存的笔记只会替换当前未保存的草稿，不会写入文件。
+Clipboard access was unavailable. Select and copy the draft below.	剪贴板不可用，请选中并复制下方草稿。
+Unsaved Markdown draft	未保存的 Markdown 草稿
+Replace draft with saved note	用已保存的笔记替换草稿
+Draft copied. {1}	草稿已复制。{1}
+Could not open notes.	打开笔记失败。
+Could not save notes.	保存笔记失败。
+Retry load	重新加载
+Retry save	重试保存
+Copy draft	复制草稿
+Load saved note	加载已保存的笔记
+Clipboard unavailable	剪贴板不可用
+Notes	笔记
+The note is not a regular file.	笔记路径未指向常规文件。
+Session Notes is disabled.	会话笔记已禁用。
+Notes are only available for saved teaching and practice sessions.	仅已保存的教学和练习会话支持笔记。

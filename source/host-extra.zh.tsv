@@ -62,3 +62,296 @@ Connect failed ({1})	连接失败（{1}）
 Connect failed. Check your connection.	连接失败，请检查网络连接。
 Disconnect failed.	断开连接失败。
 Disconnect failed. Check your connection.	断开连接失败，请检查网络连接。
+Copy Code	复制代码
+Download file	下载文件
+Download diagram	下载图表
+Download diagram as SVG	下载 SVG 图表
+Download diagram as PNG	下载 PNG 图表
+Download diagram as MMD	下载 MMD 图表
+View fullscreen	全屏查看
+Exit fullscreen	退出全屏
+Copy table as Markdown	复制为 Markdown 表格
+Copy table as CSV	复制为 CSV
+Copy table as TSV	复制为 TSV
+Download table	下载表格
+Download table as CSV	下载 CSV 表格
+Download table as Markdown	下载 Markdown 表格
+Open external link?	打开外部链接？
+Copy link	复制链接
+Copied	已复制
+Open link	打开链接
+Invalid import response. Check the graph before retrying.	导入响应无效，请检查图谱后重试。
+Import request failed (HTTP {1}){2}{3} Check the graph before retrying.	导入请求失败（HTTP {1}）{2}{3} 请检查图谱后重试。
+Unable to load knowledge graph.	加载知识图谱失败。
+Hide {1}	隐藏{1}
+Type your own answer…	输入自己的答案…
+Probe	探查
+Recall	回忆
+Dismissed	已放弃
+Question text unavailable.	题目内容不可用。
+Didn't know	不知道
+Show {1} inline	在会话中显示{1}
+Open {1} in right panel	在右侧面板打开{1}
+Widen the window to show this demo.	请加宽窗口以显示此演示。
+The demo "{1}" threw an error: {2}	演示「{1}」运行出错：{2}
+Image snapshot unavailable	图片快照不可用
+Invalid image snapshot	图片快照无效
+Research agent	研究助手
+Demo agent	演示助手
+Figure agent	绘图助手
+Set up models	配置模型
+Add a key	添加密钥
+Status unavailable	状态不可用
+{1} running	{1} 个运行中
+Tool {1}	工具 {1}
+The assessment was malformed — the prober retried with a corrected one.	评估格式有误，探查助手已修正并重试。
+Writing the assessment…	正在撰写评估…
+Could not choose a folder. Try again.	选择文件夹失败，请重试。
+Working	处理中
+Checking for updates…	正在检查更新…
+Downloading version {1}…	正在下载版本 {1}…
+Downloading an update…	正在下载更新…
+No newer version was found at the last check.	上次检查时未发现新版本。
+An update	有更新
+Checking downloads available updates. Downloaded updates install when you quit the app.	检查时会下载可用更新，退出应用时安装。
+Check at startup and every 24 hours. Turning this off does not stop updates already in progress or ready to install.	启动时及此后每 24 小时检查一次。关闭后，进行中或待安装的更新仍会继续。
+Transcript action	会话记录操作
+Transcript actions	会话记录操作
+Probing	正在探查
+Planning	正在规划
+Message text or images are required. Your input has been kept.	请输入消息或添加图片。已保留输入内容。
+Go to teaching step	跳转到教学步骤
+This session view is no longer active.	此会话视图已失效。
+Thinking text or images are required. Your input has been kept.	请输入思考内容或添加图片。已保留输入内容。
+Ask, answer, or steer the lesson…	提问、回答或调整课程方向…
+This session’s topics, links, and events leave the graph too. Topics other sessions or imported notes also cover survive; topics only this session created are removed entirely.	同时从图谱移除此会话的主题、关联和事件。其他会话或导入笔记涉及的主题会保留，仅由此会话创建的主题将被彻底删除。
+This permanently removes the session — its messages, background jobs, and extraction records. Everything it added to the graph stays unless you check below. This cannot be undone.	将永久删除此会话及其消息、后台任务和提取记录。默认保留写入图谱的内容，勾选下方选项可一并移除。此操作不可撤销。
+This folder changed. Nothing was deleted.	此文件夹已发生变化，未删除任何内容。
+This permanently removes the folder and the {1} inside — the sessions’ messages, background jobs, and extraction records. Everything they added to the graph stays unless you check below.{2} This cannot be undone.	将永久删除此文件夹和其中的{1}，包括会话消息、后台任务和提取记录。默认保留写入图谱的内容，勾选下方选项可一并移除。{2}此操作不可撤销。
+These sessions’ topics, links, and events leave the graph too. Topics other sessions or imported notes also cover survive; topics only these sessions created are removed entirely.	同时从图谱移除这些会话的主题、关联和事件。其他会话或导入笔记涉及的主题会保留，仅由这些会话创建的主题将被彻底删除。
+Common families — installed fonts could not be read	常用字体 · 读取已安装字体失败
+Common families — your installed list needs the desktop app	常用字体 · 在桌面应用中可查看已安装字体
+Your installed fonts	已安装的字体
+Right panel	右侧面板
+Use a Mod/Alt chord or function key. Escape, Tab and Enter are reserved.	请使用 Mod 或 Alt 组合键或功能键。Esc、Tab 和 Enter 为保留键。
+This plugin action is no longer available.	此插件操作已不可用。
+Sort plugins	插件排序
+Most downloaded	下载量最多
+Version unknown	版本未知
+Value is outside the allowed range.	数值超出允许范围。
+Could not read plugin update status	读取插件更新状态失败
+Could not check plugin update status.	检查插件更新状态失败。
+Checking plugin update status…	正在检查插件更新状态…
+Update recovery needs attention	请检查更新恢复状态
+Installed manually	手动安装
+Modified locally	已在本地修改
+Version {1} available	有新版本 {1}
+Downloading update…	正在下载更新…
+Checking the staged update…	正在检查待安装的更新…
+Version {1} is waiting to finish	版本 {1} 等待完成安装
+Ready. Restart to finish.	已就绪，重启后完成安装。
+No compatible release listed	暂无兼容版本
+Catalog unavailable	插件目录不可用
+Could not stage this update.	准备更新失败。
+Could not save automatic updates.	保存自动更新设置失败。
+Catalog source: {1}	目录来源：{1}
+Update now	立即更新
+Version	版本
+couldn’t be updated. Automatic updates won’t retry that version on this build. Choose Update now to try again.	更新失败。当前应用版本将跳过该版本的自动重试。点击“立即更新”可重试。
+Turning this on checks for updates at startup and at most daily. Verified updates finish the next time LearnHarness starts.	启用后会在启动时检查更新，每天最多一次。通过验证的更新会在下次启动 LearnHarness 时完成安装。
+Deepgram token route {1}	Deepgram 令牌接口 {1}
+Deepgram connection lost	Deepgram 连接已断开
+Could not connect to Deepgram	连接 Deepgram 失败
+Deepgram connection timed out	连接 Deepgram 超时
+Download the Parakeet speech model	下载 Parakeet 语音模型
+Set up the transcription server	设置转写服务器
+Could not check dictation credentials	检查语音输入凭据失败
+Dictation needs {1} API key	语音输入需要 {1} API 密钥
+Dictation failed	语音输入失败
+Audio capture did not finish. Review the draft before continuing.	录音未完成，请检查草稿后继续。
+Choose a dictation engine in Settings.	请在设置中选择语音输入引擎。
+Dictation unavailable	语音输入不可用
+Pin {1} to right panel	将{1}固定到右侧面板
+Not enough room for the right panel	窗口空间不足，请加宽窗口
+Local file paths can only be attached in the desktop app. You can paste a full path instead.	仅桌面应用支持附加本地文件路径。你可以直接粘贴完整路径。
+No local file paths were available. Drop existing files or folders from your computer.	未获取到本地路径，请拖入电脑上的文件或文件夹。
+Open a chat to attach file paths.	请先打开会话，再附加文件路径。
+Some dropped items had no available file path.	部分拖入的项目缺少可用路径。
+Could not read folders.	读取文件夹失败。
+Could not save folders.	保存文件夹失败。
+Preview {1}	预览{1}
+Images to send	待发送图片
+pasted image {1}	粘贴的图片 {1}
+Could not reach the server — try again.	连接服务器失败，请重试。
+No models — add a provider key in Providers	暂无模型，请在“服务商”中添加密钥
+Visual maker + PDF reader	图像生成与 PDF 阅读
+Save failed. Check your connection and try again.	保存失败，请检查网络后重试。
+Save failed: {1}	保存失败：{1}
+No image-capable models. Add a provider key with access to a vision model.	暂无支持图片的模型，请添加有权使用视觉模型的服务商密钥。
+No messages yet	暂无消息
+Start a conversation to see messages here	开始对话后，消息会显示在这里
+Scroll to bottom	滚动到底部
+Message…	输入消息…
+Close {1}	关闭{1}
+Toggle right panel	切换右侧面板
+Close right panel tab	关闭右侧面板标签页
+Question · select row by number	问题 · 按数字选择行
+Question is no longer ready	问题已失效
+Could not read the pasted image. Your input has been kept.	读取粘贴的图片失败。已保留输入内容。
+The submission is too large. Remove an image or paste a smaller one. Your input has been kept.	提交内容过大，请移除一张图片或粘贴较小的图片。已保留输入内容。
+Copy source	复制源码
+Solved	已解出
+Solved with hints	在提示下解出
+Moved on	已跳过
+Surrendered	已放弃
+Right panel tabs	右侧面板标签页
+More right panel tabs	更多右侧面板标签页
+Hide right panel	隐藏右侧面板
+Show right panel	显示右侧面板
+Unpin {1}	取消固定{1}
+Unpin	取消固定
+Resize right panel	调整右侧面板宽度
+Shorten selection	缩短选区
+Enter to save the citation comment; Command/Ctrl+Enter to save and send; Shift+Enter for a new line.	按 Enter 保存引用评论，按 Command/Ctrl+Enter 保存并发送，按 Shift+Enter 换行。
+This answer could not be linked to a reusable Antigravity session.	此回答未能关联到可复用的 Antigravity 会话。
+Ask about this passage…	针对这段内容提问…
+Ask a follow-up…	继续追问…
+Ask a side question…	旁路提问…
+The side conversations could not be read.	读取旁路对话失败。
+Invalid side conversation list.	旁路对话列表无效。
+The side conversation could not be reached.	连接旁路对话失败。
+The side answer had no response stream.	旁路回答缺少响应流。
+The side conversation no longer matches this teaching segment.	旁路对话与当前教学片段已不匹配。
+The side answer failed.	旁路回答失败。
+The side answer disconnected. Reopen the conversation to reconnect.	旁路回答连接已断开，重新打开对话可恢复连接。
+Problem is no longer ready	练习题已失效
+Diagram	图表
+Fit image to view	使图片适应窗口
+Fit diagram to view	使图表适应窗口
+The pasted images are too large to submit together. Remove an image or paste a smaller one.	粘贴的图片总大小超出限制，请移除一张或粘贴较小的图片。
+Paste a PNG, JPEG, WebP, or GIF image.	请粘贴 PNG、JPEG、WebP 或 GIF 图片。
+The connection dropped before the turn completed.	本轮结束前连接已断开。
+Could not refresh session stats.	刷新会话统计失败。
+Antigravity status unavailable	Antigravity 状态不可用
+Invalid Antigravity status	Antigravity 状态无效
+Refreshing…	正在刷新…
+Model catalog updated.	模型目录已更新。
+No catalog changes found.	模型目录没有变化。
+No configured providers support catalog refresh.	已配置的服务商均不支持刷新目录。
+Could not refresh. Your current catalog is still available.	刷新失败，仍可使用当前目录。
+Model catalog refresh failed	刷新模型目录失败
+Override saved, but it couldn't be put in use. Retry activation below.	自定义配置已保存，启用失败。请在下方重试。
+Settings is still saving. Try deleting the override again after the save finishes.	正在保存设置，请等待保存完成后再删除自定义配置。
+Refresh	刷新
+Billing is determined by your external CLI configuration; LearnHarness does not estimate it.	费用由外部 CLI 配置决定，LearnHarness 不估算费用。
+Unpriced	暂无定价
+Subscription status is unavailable.	订阅状态不可用。
+The subscription connection could not be changed.	更改订阅连接失败。
+Allow a sign-in tab to open, then try again.	请允许打开登录标签页后重试。
+Invalid sign-in action.	登录操作无效。
+The sign-in tab was closed. Cancel and try again.	登录标签页已关闭，请取消后重试。
+LearnHarness stores your ChatGPT account details and credentials in an unencrypted local file on this device. When this connection is used, relevant conversation context, learning material, and tool results are sent directly to OpenAI. ChatGPT plan limits apply; any additional credits are authorized and managed in ChatGPT, not LearnHarness.	LearnHarness 会将你的 ChatGPT 账号信息和凭据以未加密文件保存在本机。使用此连接时，相关对话上下文、学习材料和工具结果将直接发送给 OpenAI。用量受 ChatGPT 套餐限制，额外额度由你在 ChatGPT 中授权和管理。
+Allow background use for all ChatGPT accounts	允许在后台使用所有 ChatGPT 账号
+Account disconnected locally. Remote revocation could not be confirmed.	本地账号已断开，远程撤销状态未知。
+The ChatGPT connection could not be changed. Try again.	更改 ChatGPT 连接失败，请重试。
+The desktop connection is unavailable. Retry when the app is ready.	桌面连接不可用，请等待应用就绪后重试。
+Background work counts toward your ChatGPT plan usage.	后台任务会计入 ChatGPT 套餐用量。
+The connection could not be changed. Try again.	更改连接失败，请重试。
+Disconnect {1} from LearnHarness? This stops work using this connection and removes its saved credentials from {2}. It does not cancel your subscription or revoke access at the provider. Saved model choices will remain unavailable until you reconnect or change them.	断开 {1} 与 LearnHarness 的连接？这会停止使用此连接的任务，并从{2}移除保存的凭据。订阅和服务商授权会保留。重新连接或更改已选模型后才能继续使用。
+Your prompts, tool results, and relevant session context are sent to {1} to run the work you select. Credentials are stored {2} in an owner-only plaintext file. Provider terms, data-use policies, and plan limits apply. This connection never falls back to an API key.	为执行所选任务，提示词、工具结果和相关会话上下文将发送给 {1}。凭据保存在{2}的明文文件中，仅文件所有者可访问。适用服务商条款、数据使用政策和套餐限制。此连接不会回退到 API 密钥。
+Pi's native Copilot sign-in may enable additional models whose policy is not yet configured. Models explicitly disabled by policy are not enabled. Organization restrictions still apply.	Pi 的原生 Copilot 登录可启用尚未配置策略的额外模型。策略明确禁用的模型仍将禁用，组织限制继续生效。
+Allow LearnHarness helper agents and automatic follow-ups to use this connection.	允许 LearnHarness 辅助智能体和自动跟进任务使用此连接。
+The browser could not be opened. Try again.	打开浏览器失败，请重试。
+Enter a positive, safely representable whole number.	请输入安全整数范围内的正整数。
+Session tools	会话工具
+Lets the main session agent search and query saved learning sessions.	允许主会话智能体搜索和查询已保存的学习会话。
+Enter an absolute path or ~/folder.	请输入绝对路径或 ~/文件夹。
+Couldn't switch prompt versions.	切换提示词版本失败。
+Could not load Claude Code settings.	加载 Claude Code 设置失败。
+Could not save Claude Code settings.	保存 Claude Code 设置失败。
+Not found	未找到
+Version {1} · {2} model aliases	版本 {1} · {2} 个模型别名
+Version {1} · update required	版本 {1} · 需要更新
+Version could not be checked	检查版本失败
+Install and authenticate Claude Code in your terminal, then select a model in Models.	请在终端安装并登录 Claude Code，然后在“模型”中选择模型。
+LearnHarness starts it on demand; no background process required.	LearnHarness 按需启动，无需常驻后台。
+Checks version only—not authentication, model access, or quota. Claude Code controls billing. Requires v	仅检查版本，登录状态、模型权限和配额需自行核实。费用由 Claude Code 管理。要求版本 v
+Independently verify factual AI claims; they may be inaccurate, incomplete, misleading or outdated.	请独立核实 AI 提供的事实信息，留意错误、遗漏、误导或过时内容。
+Could not load Antigravity settings.	加载 Antigravity 设置失败。
+Could not save Antigravity settings.	保存 Antigravity 设置失败。
+Install and sign in to Antigravity CLI (agy) in your terminal, then select a model in Models.	请在终端安装并登录 Antigravity CLI（agy），然后在“模型”中选择模型。
+Checks version and discovers models without inference—not a guarantee of quota or successful inference. Antigravity controls billing. Requires v	仅检查版本和发现模型，不发起推理。配额和推理可用性需另行确认。费用由 Antigravity 管理。要求版本 v
+Antigravity uses its native tool permissions. Actions already allowed by the CLI may not request LearnHarness approval.	Antigravity 使用原生工具权限。CLI 已授权的操作可直接执行，无需再次向 LearnHarness 申请批准。
+Could not load dictation settings. Try again.	加载语音输入设置失败，请重试。
+Could not save dictation settings. Try again.	保存语音输入设置失败，请重试。
+Dictation engine change was not confirmed. Check Settings.	语音输入引擎更改状态未知，请检查设置。
+Could not confirm dictation engine. Try again.	确认语音输入引擎失败，请重试。
+Language hint	语言提示
+Dictation language	语音输入语言
+Base language only; support depends on your server.	仅限基础语言，具体支持情况取决于服务器。
+Base language only; no regional or script selection.	仅限基础语言，无地区或文字体系选项。
+Dictation language hint	语音输入语言提示
+Engine not confirmed	引擎待确认
+Choose an engine	选择引擎
+Engine	引擎
+Dictation engine	语音输入引擎
+Groq dictation model	Groq 语音输入模型
+Choose a model	选择模型
+Could not change speech model	更改语音模型失败
+Could not check speech model	检查语音模型失败
+Downloading {1} of {2}…	正在下载 {1} / {2}…
+Ready · {1}	已就绪 · {1}
+Download · {1}	下载 · {1}
+Checking model…	正在检查模型…
+Download	下载
+Speech model download	语音模型下载
+25 European languages	25 种欧洲语言
+Audio is processed on the machine running LearnHarness, without a cloud transcription service.	音频在运行 LearnHarness 的设备上处理，无需云端转写服务。
+Could not check transcription server key	检查转写服务器密钥失败
+Enter an HTTP(S) API base URL and model name	请输入 HTTP(S) API 基础地址和模型名称
+Could not save transcription server key	保存转写服务器密钥失败
+Transcription server	转写服务器
+Base URL	基础地址
+OpenAI-compatible API base, including /v1 if required	兼容 OpenAI 的 API 基础地址，按需包含 /v1
+Transcription server base URL	转写服务器基础地址
+Transcription server model	转写服务器模型
+Optional; bound to this server	可选，仅用于此服务器
+Transcription server key	转写服务器密钥
+Configured	已配置
+Not set	未设置
+Delete key	删除密钥
+Audio is sent to this server. Localhost refers to the machine running LearnHarness.	音频将发送至此服务器。localhost 指运行 LearnHarness 的设备。
+OpenAI API key	OpenAI API 密钥
+Groq API key	Groq API 密钥
+Audio is sent to	音频将发送至
+using your API key.	并使用你的 API 密钥。
+Open {1} fullscreen	全屏打开{1}
+Compacting context · {1}	正在压缩上下文 · {1}
+Waiting for input · {1}	等待输入 · {1}
+Problem waiting · {1}	等待答题 · {1}
+Working…	处理中…
+Could not delete the folder ({1}).	删除文件夹失败（{1}）。
+Could not delete the folder — network error.	网络错误，删除文件夹失败。
+Listing a directory…	正在列出目录…
+Finding files…	正在查找文件…
+Searching file contents…	正在搜索文件内容…
+Dispatching research…	正在分派研究任务…
+Building a demo…	正在构建演示…
+Making a visual…	正在生成图像…
+Reading a PDF…	正在阅读 PDF…
+Drawing up the plan…	正在制订学习计划…
+Concluding the assessment…	正在完成评估…
+Writing a question…	正在编写问题…
+Speech-to-text key for dictation — needs ≥ Member permission in the Deepgram console to mint tokens.	语音输入所用的语音转文字密钥。签发令牌需要 Deepgram 控制台的 Member 或更高权限。
+Web-search engine for the researcher sub-agent (AI-native search API). Setting the key activates it — no engine toggle needed.	研究助手使用的网页搜索引擎（AI 原生搜索 API）。设置密钥后自动启用。
+Web-search engine for the researcher sub-agent — the alternative to Tavily. Setting the key activates it.	研究助手可用的网页搜索引擎，可替代 Tavily。设置密钥后自动启用。
+Web-search engine for the researcher. Search requests use your Exa account and its pricing.	研究助手使用的网页搜索引擎。搜索请求使用你的 Exa 账号并按其价格计费。
+Web-search engine for the researcher sub-agent — an alternative to Tavily and Brave. Setting the key activates it.	研究助手可用的网页搜索引擎，可替代 Tavily 和 Brave。设置密钥后自动启用。
+Hosted web search at ollama.com — requires an Ollama API key. Setting it activates search, not local models.	由 ollama.com 托管的网页搜索，需要 Ollama API 密钥。设置后仅启用搜索，本地模型需另行启用。
+DeepSeek Search	DeepSeek 搜索
+Search queries are sent to DeepSeek and billed to your DeepSeek account.	搜索请求会发送给 DeepSeek，费用计入你的 DeepSeek 账号。
+Parakeet (on-device)	Parakeet（本机）
+Custom transcription server	自定义转写服务器
+Multilingual	多语言
+correct	正确
+incorrect	错误

@@ -1,18 +1,18 @@
 
 <#
 .SYNOPSIS
-    LearnHarness 0.8.0 Windows x64 简体中文补丁。
+    LearnHarness 0.9.3 Windows x64 简体中文补丁。
 .EXAMPLE
-    .\LearnHarness-0.8.0-Windows-zh-CN.ps1 -Action Check
+    .\LearnHarness-0.9.3-Windows-zh-CN.ps1 -Action Check
 .EXAMPLE
-    .\LearnHarness-0.8.0-Windows-zh-CN.ps1 -Action Apply
+    .\LearnHarness-0.9.3-Windows-zh-CN.ps1 -Action Apply
 .EXAMPLE
-    .\LearnHarness-0.8.0-Windows-zh-CN.ps1 -Action Restore
+    .\LearnHarness-0.9.3-Windows-zh-CN.ps1 -Action Restore
 .NOTES
     应用或还原前，请退出 LearnHarness。操作完成后按平时的方式打开应用。
     默认安装目录是 %LOCALAPPDATA%\Programs\learnharness。其他路径用 -InstallDir 指定。
     Check 仅检查。Apply 备份并汉化。Restore 恢复原版文件。
-    适用官方 Windows x64 0.8.0 安装版。官方更新会替换应用资源。
+    适用官方 Windows x64 0.9.3 安装版。官方更新会替换应用资源。
     补丁只操作安装资源。学习记录、账号、提示词和个人设置保存在独立目录。
 #>
 [CmdletBinding()]
@@ -85,14 +85,14 @@ if (!(Test-Path -LiteralPath $exe -PathType Leaf)) {
     throw "找不到 LearnHarness.exe。请通过 -InstallDir 指定安装目录。当前路径为 $install"
 }
 $version = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).FileVersion
-if ($version -ne '0.8.0') {
-    throw "当前版本为 $version。此补丁适用于 Windows x64 0.8.0。"
+if ($version -ne '0.9.3') {
+    throw "当前版本为 $version。此补丁适用于 Windows x64 0.9.3。"
 }
 
-$backupDir = Join-Path $install 'LearnHarness-zh-CN-0.8.0-backup'
+$backupDir = Join-Path $install 'LearnHarness-zh-CN-0.9.3-backup'
 
 $manifest = @(Expand-Manifest ([Convert]::FromBase64String($payload)))
-$mutex = [Threading.Mutex]::new($false, 'Local\LearnHarness-Zh-CN-0.8.0-Patch')
+$mutex = [Threading.Mutex]::new($false, 'Local\LearnHarness-Zh-CN-0.9.3-Patch')
 $lockHeld = $false
 $changed = [Collections.Generic.List[object]]::new()
 $entries = @()
@@ -110,7 +110,7 @@ try {
     $entries = @(foreach ($item in $manifest) {
         $file = Join-Path $install $item.file
         if (!(Test-Path -LiteralPath $file -PathType Leaf)) {
-            throw "安装文件缺失。请确认此目录来自官方 0.8.0 x64 安装包。文件 $($item.file)"
+            throw "安装文件缺失。请确认此目录来自官方 0.9.3 x64 安装包。文件 $($item.file)"
         }
         $hash = Get-Digest $file
         if ($hash -ne $item.before -and $hash -ne $item.after) {

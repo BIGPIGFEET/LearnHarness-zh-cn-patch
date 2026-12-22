@@ -52,7 +52,6 @@ Could not launch test process: {1}	启动测试进程失败：{1}
 Test process exceeded the 30 second timeout	测试运行超过 30 秒，已超时。
 Test process terminated by signal {1}	测试进程因信号 {1} 终止。
 Test process exited without an exit code	测试进程退出时未返回退出码。
-Hide {1}	隐藏 {1}
 Show {1}	显示 {1}
 Drawing Pad	绘图板
 Drawing pad	绘图板
