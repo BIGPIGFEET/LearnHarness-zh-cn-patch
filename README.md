@@ -7,8 +7,12 @@
 ## 应用补丁
 
 1. 安装官方发布页上的 `LearnHarness-0.9.3-x64-setup.exe`。如果 LearnHarness 正在运行，先退出。
-2. 从补丁发布页的 **Assets** 下载 `LearnHarness-0.9.3-Windows-zh-CN.ps1`。
-3. 在补丁所在文件夹打开 PowerShell，运行下面的命令，再从开始菜单打开 LearnHarness。
+2. 在发布页的 **Assets** 下载 `LearnHarness-0.9.3-Windows-zh-CN.bat`，双击运行。只需这一个文件。自定义安装路径时，把含有 `LearnHarness.exe` 的文件夹拖到 BAT 图标上。
+3. 看到“简体中文补丁已应用”或“补丁已应用”后，按任意键关闭窗口，重新打开 LearnHarness。若出现红色报错，请先记录提示。
+
+### PowerShell 方式（可选）
+
+下载 `LearnHarness-0.9.3-Windows-zh-CN.ps1`，在下载目录打开 PowerShell，运行以下命令。右键“使用 PowerShell 运行”默认仅检查状态。
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\LearnHarness-0.9.3-Windows-zh-CN.ps1" -Action Apply
@@ -38,13 +42,13 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\LearnHarness-0.9.3-Wi
 
 ## 构建与许可
 
-普通用户直接下载发布页的 PS1。维护补丁时，可以查看 [`source/`](source/) 中的翻译表、安装脚本模板和生成代码。在仓库目录使用 Node.js 26 和一份原版 0.9.3 Windows x64 安装重建。
+普通用户推荐下载发布页的 BAT。维护补丁时，可以查看 [`source/`](source/) 中的翻译表、安装脚本模板和生成代码。在仓库目录使用 Node.js 26 和一份原版 0.9.3 Windows x64 安装重建。
 
 ```powershell
 npm --prefix source ci
 npm --prefix source run build -- "$env:LOCALAPPDATA\Programs\learnharness"
 ```
 
-生成结果在 `dist/LearnHarness-0.9.3-Windows-zh-CN.ps1`，构建只读取作为输入的安装目录。
+生成的 BAT 和 PS1 均在 `dist/`，构建只读取作为输入的安装目录。
 
 原项目为 [LearnHarness v0.9.3](https://github.com/amosblomqvist/learnharness/tree/v0.9.3)，对应上游提交 [`0f4252e`](https://github.com/amosblomqvist/learnharness/commit/0f4252e283bce5b37b1f91fe8e6f505287e307d5)。仓库现有的 [MIT 许可证](LICENSE) 适用于本项目独立编写的工具和文档。生成补丁含上游代码，按 [AGPL-3.0-only](LICENSE-AGPL-3.0) 分发。

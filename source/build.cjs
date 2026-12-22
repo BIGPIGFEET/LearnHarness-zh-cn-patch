@@ -33,3 +33,9 @@ const script = template.replace('__PAYLOAD__', payload).replace(/\r?\n/g, '\r\n'
 const output = path.join(distDir, 'LearnHarness-0.9.3-Windows-zh-CN.ps1');
 fs.writeFileSync(output, '\uFEFF' + script, 'utf8');
 console.log(output);
+
+// CMD stops before the embedded PowerShell payload, which exceeds its line limit.
+const launcher = fs.readFileSync(path.join(__dirname, 'launcher.bat.in'), 'utf8').trimEnd().replace(/\r?\n/g, '\r\n');
+const batch = output.replace(/\.ps1$/, '.bat');
+fs.writeFileSync(batch, launcher + '\r\n' + script, 'utf8');
+console.log(batch);

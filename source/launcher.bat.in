@@ -1,0 +1,10 @@
+@echo off
+setlocal DisableDelayedExpansion
+set "PSModulePath="
+set "LH_PATCH=%~f0"
+set "LH_TARGET=%~1"
+powershell.exe -NoProfile -Command "try { $s = [IO.File]::ReadAllText($env:LH_PATCH); $p = [scriptblock]::Create($s.Substring($s.LastIndexOf('# LearnHarness payload'))); if ($env:LH_TARGET) { & $p -Action Apply -InstallDir $env:LH_TARGET } else { & $p -Action Apply } } catch { Write-Host $_ -ForegroundColor Red; exit 1 }"
+set "rc=%errorlevel%"
+pause
+exit /b %rc%
+# LearnHarness payload
